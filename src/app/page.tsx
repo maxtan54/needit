@@ -9,7 +9,7 @@ import {
   BarChart2,
   CheckCircle2,
 } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -25,8 +25,8 @@ const jsonLd = {
   image: "https://needit3d.de/logo.png",
   offers: {
     "@type": "AggregateOffer",
-    lowPrice: "14.99",
-    highPrice: "139.99",
+    lowPrice: "4.99",
+    highPrice: "49.99",
     priceCurrency: "EUR",
     offerCount: 3,
   },
@@ -41,6 +41,10 @@ const jsonLd = {
 
 export default async function HomePage() {
   const t = await getTranslations("HomePage");
+  const formatPrice = new Intl.NumberFormat(await getLocale(), {
+    style: "currency",
+    currency: "EUR",
+  }).format;
 
   const FEATURES = [
     { icon: WifiOff, title: t("featureNoAppTitle"), desc: t("featureNoAppDesc") },
@@ -59,17 +63,17 @@ export default async function HomePage() {
 
   const PRICING = [
     {
-      name: t("starterName"), price: "€14.99", tags: t("starterTags"), desc: t("starterDesc"),
+      name: t("starterName"), price: formatPrice(4.99), tags: t("starterTags"), desc: t("starterDesc"),
       features: [t("starterFeature1"), t("starterFeature2"), t("starterFeature3"), t("starterFeature4")],
       popular: false,
     },
     {
-      name: t("businessName"), price: "€69.99", tags: t("businessTags"), desc: t("businessDesc"),
+      name: t("businessName"), price: formatPrice(29.99), tags: t("businessTags"), desc: t("businessDesc"),
       features: [t("businessFeature1"), t("businessFeature2"), t("businessFeature3"), t("businessFeature4")],
       popular: true,
     },
     {
-      name: t("restaurantName"), price: "€139.99", tags: t("restaurantTags"), desc: t("restaurantDesc"),
+      name: t("restaurantName"), price: formatPrice(49.99), tags: t("restaurantTags"), desc: t("restaurantDesc"),
       features: [t("restaurantFeature1"), t("restaurantFeature2"), t("restaurantFeature3"), t("restaurantFeature4")],
       popular: false,
     },
